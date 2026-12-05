@@ -1,0 +1,125 @@
+.encore-app .work-select {
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+}
+
+.encore-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.4fr) minmax(280px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .encore-grid { grid-template-columns: 1fr; }
+}
+
+.encore-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.encore-panel h2 {
+  font-size: 15px;
+  margin: 4px 0 10px;
+  letter-spacing: 0.03em;
+}
+
+.approach-box .kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+
+.approach-box .kv b { font-weight: 600; }
+.ok { color: var(--budget); }
+.bad { color: var(--overdue); }
+
+.verdict-body { display: flex; flex-direction: column; gap: 10px; }
+
+.verdict-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--panel-2);
+}
+
+.verdict-card.complete { border-left: 3px solid var(--budget); }
+.verdict-card.blocked { border-left: 3px solid var(--overdue); }
+.verdict-card.incomplete-evidence { border-left: 3px solid var(--unmatured); }
+
+.verdict-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.verdict-head .tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #242b4a;
+  color: var(--muted);
+}
+
+.verdict-head .tag.finale { background: #3a2f1d; color: var(--debt); }
+
+.status {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.status.complete { background: rgba(87, 214, 161, 0.16); color: var(--budget); }
+.status.blocked { background: rgba(255, 95, 122, 0.16); color: var(--overdue); }
+.status.incomplete-evidence { background: rgba(185, 139, 255, 0.16); color: var(--unmatured); }
+
+.verdict-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  padding: 3px 0;
+}
+
+.finale-check {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.finale-check.ok { background: rgba(87, 214, 161, 0.12); }
+.finale-check.bad { background: rgba(255, 95, 122, 0.12); }
+
+.ledger-panel .ledger-list {
+  max-height: 70vh;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trace-body .raw {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 0 0 8px;
+}
+
+.ledger-entry.rejected .what b { color: var(--overdue); }
+.ledger-entry.has-input { cursor: pointer; }
+.ledger-entry.has-input:hover { background: #1b2140; }

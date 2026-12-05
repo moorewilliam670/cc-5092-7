@@ -1,0 +1,98 @@
+{
+  "id": "ensemble-borrow",
+  "title": "借走合奏空拍",
+  "approach": {
+    "id": "ensemble-borrow",
+    "handoffRole": "ensemble",
+    "name": "借走合奏空拍",
+    "note": "只借群演合奏里的空拍，空拍窗口内归还；加单的超长返场会撞债务上限。"
+  },
+  "strategy": "fifo",
+  "startUnits": { "lead": 4, "ensemble": 0 },
+  "slowZones": [],
+  "handoffTick": 12,
+  "horizonTick": 13,
+  "inputs": [
+    {
+      "at": 1,
+      "dispatch": {
+        "id": "ens-1-lead-refrain",
+        "characterId": "lead",
+        "skillId": "refrain",
+        "kind": "budget",
+        "source": "curtain-call:ensemble-borrow#refrain",
+        "handoffRole": "lead",
+        "note": "领唱自己的主句用预算，不碰群演空拍"
+      }
+    },
+    {
+      "at": 2,
+      "dispatch": {
+        "id": "ens-2-restfill",
+        "characterId": "ensemble",
+        "skillId": "restFill",
+        "kind": "overclock",
+        "source": "curtain-call:ensemble-borrow#rest-fill",
+        "handoffRole": "ensemble",
+        "note": "借两拍合奏空拍垫住合唱尾句"
+      }
+    },
+    {
+      "at": 4,
+      "dispatch": {
+        "id": "ens-3-restfill-big",
+        "characterId": "ensemble",
+        "skillId": "restFillBig",
+        "kind": "overclock",
+        "source": "curtain-call:ensemble-borrow#over-cap-encore",
+        "handoffRole": "ensemble",
+        "note": "临时再加一段超长返场：超出群演债务上限，被门控"
+      }
+    },
+    {
+      "at": 12,
+      "dispatch": {
+        "id": "ens-4-handoff",
+        "characterId": "ensemble",
+        "skillId": "restFill",
+        "kind": "budget",
+        "source": "handoff:ensemble#curtain-down",
+        "handoffRole": "ensemble",
+        "note": "角色交接点：谢幕定拍，空拍已归还，预算可结算"
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "id": "finale-phrase",
+      "label": "压轴整句（合唱尾句）",
+      "isFinale": true,
+      "from": 1,
+      "to": 12,
+      "parts": [
+        { "characterId": "lead", "skillId": "refrain", "requiredTicks": 2, "from": 1, "to": 4 },
+        { "characterId": "ensemble", "skillId": "restFill", "requiredTicks": 2, "from": 2, "to": 5 }
+      ]
+    },
+    {
+      "id": "extra-encore",
+      "label": "加单超长返场",
+      "isFinale": false,
+      "from": 4,
+      "to": 12,
+      "parts": [
+        { "characterId": "ensemble", "skillId": "restFillBig", "requiredTicks": 6, "from": 4, "to": 12 }
+      ]
+    },
+    {
+      "id": "partial-phrase",
+      "label": "未排满的半句（证据不足留样）",
+      "isFinale": false,
+      "from": 9,
+      "to": 12,
+      "parts": [
+        { "characterId": "lead", "skillId": "refrain", "requiredTicks": 2, "from": 9, "to": 12 }
+      ]
+    }
+  ]
+}

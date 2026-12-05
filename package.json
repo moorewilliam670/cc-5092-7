@@ -4,9 +4,10 @@
   "description": "可短时超频角色的时间债务系统：图形入口 + 引擎",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test/engine.test.js scripts/ui-test.js",
-    "test:engine": "node --test test/engine.test.js",
-    "test:ui": "node --test scripts/ui-test.js",
+    "test": "node --test test/engine.test.js test/encore.test.js scripts/ui-test.js scripts/encore-ui-test.js",
+    "test:engine": "node --test test/engine.test.js test/encore.test.js",
+    "test:ui": "node --test scripts/ui-test.js scripts/encore-ui-test.js",
+    "review": "node scripts/encore-review.js",
     "start": "node scripts/serve.js"
   },
   "repository": {

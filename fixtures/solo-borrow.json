@@ -1,0 +1,64 @@
+{
+  "id": "solo-borrow",
+  "title": "借走独唱拍",
+  "approach": {
+    "id": "solo-borrow",
+    "handoffRole": "lead",
+    "name": "借走独唱拍",
+    "note": "领唱借自己未来的独唱拍保住合唱尾句；归还太晚，下一幕第一词被门控。"
+  },
+  "strategy": "fifo",
+  "startUnits": { "lead": 0, "ensemble": 0 },
+  "slowZones": [{ "from": 2, "to": 5, "factor": 0.5 }],
+  "handoffTick": 7,
+  "horizonTick": 9,
+  "inputs": [
+    {
+      "at": 0,
+      "dispatch": {
+        "id": "solo-1-overclock",
+        "characterId": "lead",
+        "skillId": "finale",
+        "kind": "overclock",
+        "source": "curtain-call:solo-borrow#finale",
+        "handoffRole": "lead",
+        "note": "乐队定拍即起：借走独唱主句+尾韵，先把压轴整句唱完"
+      }
+    },
+    { "at": 3, "action": { "type": "freeze", "characterId": "lead", "beats": 2 } },
+    {
+      "at": 7,
+      "dispatch": {
+        "id": "solo-2-handoff",
+        "characterId": "lead",
+        "skillId": "firstWord",
+        "kind": "budget",
+        "source": "handoff:lead#next-act-first-word",
+        "handoffRole": "lead",
+        "note": "角色交接点：下一幕第一词，预算不足且有逾期，唱不全"
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "id": "finale-phrase",
+      "label": "压轴整句（合唱尾句）",
+      "isFinale": true,
+      "from": 0,
+      "to": 7,
+      "parts": [
+        { "characterId": "lead", "skillId": "finale", "requiredTicks": 4, "from": 0, "to": 2 }
+      ]
+    },
+    {
+      "id": "next-act-opening",
+      "label": "下一幕第一词",
+      "isFinale": false,
+      "from": 7,
+      "to": 9,
+      "parts": [
+        { "characterId": "lead", "skillId": "firstWord", "requiredTicks": 2, "from": 7, "to": 9 }
+      ]
+    }
+  ]
+}

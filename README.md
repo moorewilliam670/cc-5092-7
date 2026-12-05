@@ -22,6 +22,19 @@
 ```bash
 node --test test/            # 引擎回归用例
 node scripts/ui-test.js      # 图形入口的 DOM 冒烟测试
+npm test                     # 全部用例（含谢幕编排与世界时钟场景）
+npm run review               # 两份谢幕作品的留样复核，查到完整尾句才退出 0
+npm start                    # 静态服务器：/ 为时间债务，/encore.html 为谢幕编排
 ```
 
 无需构建，`index.html` 直接引用 `src/engine.js` 与 `src/app.js`。
+
+## 借时舞台 · 谢幕编排
+
+`encore.html` 是接进同一时间债务引擎的世界时钟场景，只复用引擎原语（超频借入、到期窗、
+门控、逾期、暂停检查点/重试、trace 回查）。两份有来源的输入作品在 `fixtures/`：
+
+- `solo-borrow.json`（借走独唱拍）：领唱借拍保住压轴整句，归还太晚导致下一幕第一词被门控。
+- `ensemble-borrow.json`（借走合奏空拍）：只借群演空拍并在交接点前结清，加单返场撞债务上限。
+
+接手说明与可回走地图见 `docs/curtain-call-handoff.md`。

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>借时舞台 · 谢幕编排（世界时钟场景）</title>
+<link rel="stylesheet" href="src/app.css">
+<link rel="stylesheet" href="src/encore.css">
+</head>
+<body>
+<main class="app encore-app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">🎭</span>
+      <div>
+        <h1>借时舞台 · 谢幕编排</h1>
+        <p class="tagline">接进时间债务图形入口：以完整可演乐句取舍两种有代价的返场约定。</p>
+      </div>
+    </div>
+    <div class="world-clock">
+      <span class="clock-label">世界时钟</span>
+      <span id="clock-tick">0</span>
+      <span class="clock-zone">交接点 t<span id="handoff-handoff">–</span></span>
+      <select id="work-select" class="work-select" title="选择与编辑时相同的作品">
+        <option value="solo-borrow">借走独唱拍</option>
+        <option value="ensemble-borrow">借走合奏空拍</option>
+      </select>
+      <button id="step-btn" class="tap">推进一拍 ▸</button>
+      <button id="auto-btn" class="run">自动走拍</button>
+      <button id="retry-btn" class="pause" disabled>回走到交接点</button>
+      <button id="replay-btn" class="run">重放作品</button>
+    </div>
+  </header>
+
+  <section class="encore-grid">
+    <aside class="encore-panel">
+      <h2>做法判定与来源</h2>
+      <div id="approach-box" class="approach-box"></div>
+      <h2>乐句复核留样</h2>
+      <div id="verdict-body" class="verdict-body"></div>
+    </aside>
+
+    <section class="encore-panel ledger-panel">
+      <h2>世界时钟总账</h2>
+      <p class="muted">点击带原始输入的事件，可回查它绑定的来源记录。</p>
+      <ul id="encore-ledger" class="ledger-list"></ul>
+    </section>
+
+    <aside class="encore-panel">
+      <h2>原始输入回查</h2>
+      <p class="muted" id="trace-empty">在总账点击任一带来源的事件。</p>
+      <div id="trace-body" class="hidden trace-body"></div>
+    </aside>
+  </section>
+
+  <footer class="legend">
+    <span>完整可演乐句才算通过；证据不足保留为「证据不足」，不强行判完。</span>
+  </footer>
+</main>
+<script src="src/engine.js"></script>
+<script src="src/encore.js"></script>
+<script src="src/encore-app.js"></script>
+</body>
+</html>
