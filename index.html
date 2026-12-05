@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>时间债务 · 短时超频</title>
+<link rel="stylesheet" href="src/app.css">
+</head>
+<body>
+<main id="app" class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">⏱</span>
+      <div>
+        <h1>时间债务</h1>
+        <p class="tagline">借确定的一小段时间，还给未来。</p>
+      </div>
+    </div>
+    <div class="world-clock">
+      <span class="clock-label">世界时钟</span>
+      <span id="clock-tick">0</span>
+      <span class="clock-zone" id="clock-zone">正常流速</span>
+      <button id="tap-btn" class="tap" title="推动世界时钟一拍">推进一拍 ▸</button>
+      <button id="run-btn" class="run" title="自动推进">自动</button>
+      <button id="pause-btn" class="pause">暂停</button>
+    </div>
+  </header>
+
+  <section id="start-screen" class="start-screen">
+    <p class="start-lead">选择一个可短时超频的角色开始。打开即进入，时钟随选择开始推进。</p>
+    <div id="character-picker" class="picker"></div>
+    <p class="start-hint">按住角色卡片可预演“按住超频”；本演示会把按压时长写入原始输入记录。</p>
+  </section>
+
+  <section id="stage" class="stage hidden">
+    <aside id="world-ledger" class="world-ledger">
+      <h2>世界时钟总账</h2>
+      <div class="ledger-filters">
+        <button class="filter active" data-filter="all">全部</button>
+        <button class="filter" data-filter="aster">Aster</button>
+        <button class="filter" data-filter="brin">Brin</button>
+      </div>
+      <ul id="ledger-list" class="ledger-list"></ul>
+      <div id="trace-panel" class="trace-panel">
+        <h3>原始输入回查</h3>
+        <p class="muted" id="trace-empty">在总账里指向任一事件。</p>
+        <div id="trace-body" class="hidden"></div>
+      </div>
+    </aside>
+
+    <div id="characters" class="characters"></div>
+
+    <aside id="reconcile-panel" class="reconcile-panel">
+      <h2>本轮对账</h2>
+      <div id="reconcile-body"></div>
+      <div class="retry-box">
+        <label for="retry-strategy">重试策略</label>
+        <select id="retry-strategy">
+          <option value="fifo">按借入顺序</option>
+          <option value="dueDate">按到期日</option>
+        </select>
+        <button id="retry-btn" class="retry" disabled>从检查点重试</button>
+        <p class="muted" id="checkpoint-hint">暂停后会产生检查点。</p>
+      </div>
+    </aside>
+  </section>
+
+  <footer class="legend">
+    <span><i class="swatch budget"></i>预算行动</span>
+    <span><i class="swatch debt"></i>债务行动</span>
+    <span><i class="swatch repaid"></i>已偿还</span>
+    <span><i class="swatch unmatured"></i>未到期</span>
+    <span><i class="swatch overdue"></i>已逾期</span>
+  </footer>
+</main>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

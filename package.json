@@ -1,0 +1,28 @@
+{
+  "name": "time-debt",
+  "version": "0.1.0",
+  "description": "可短时超频角色的时间债务系统：图形入口 + 引擎",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/engine.test.js scripts/ui-test.js",
+    "test:engine": "node --test test/engine.test.js",
+    "test:ui": "node --test scripts/ui-test.js",
+    "start": "node scripts/serve.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moorewilliam670/cc-5092-7.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/moorewilliam670/cc-5092-7/issues"
+  },
+  "homepage": "https://github.com/moorewilliam670/cc-5092-7#readme",
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "private": true,
+  "type": "commonjs"
+}
